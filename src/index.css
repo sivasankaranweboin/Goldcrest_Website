@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --gc-bg-light: #f7f5f4;
+    --gc-teal: #344948;
+    --gc-teal-hover: #3f5956;
+    --gc-cream: #e3e0d3;
+    --gc-gold: #c9a227;
+    --gc-gold-light: #e2c15a;
+    --gc-gold-dark: #a67c14;
+    --gc-rust: #783823;
+    --gc-rust-dark: #612917;
+    --gc-border-dark: rgba(52, 73, 72, 0.4);
+    --gc-border-light: rgba(227, 224, 211, 0.4);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--gc-bg-light);
+    color: var(--gc-teal);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--gc-bg-light);
+    color: var(--gc-teal);
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Inclusive Sans', sans-serif;
+}
+
+.font-sans-inter {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Marquee animations */
+@keyframes gc-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-ticker {
+  display: flex;
+  width: max-content;
+  animation: gc-marquee 130s linear infinite;
+}
+
+.animate-marquee-ticker:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-logos {
+  display: flex;
+  width: max-content;
+  animation: gc-marquee 32s linear infinite;
+}
+
+.animate-marquee-logos:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-footer {
+  display: flex;
+  width: max-content;
+  animation: gc-marquee 26s linear infinite;
+}
+
+/* Preloader 5-column wipe */
+@keyframes gc-column-wipe {
+  0% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+
+.gc-preloader-col {
+  transform-origin: top;
+  animation: gc-column-wipe 1.5s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+/* Royal card shimmer & transition */
+@keyframes gc-royal-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.royal-sheen-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.royal-sheen-layer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(226, 193, 90, 0.28) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-20deg);
+}
+
+.group:hover .royal-sheen-layer::after {
+  animation: gc-royal-sheen 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Premium testimonial review transitions */
+@keyframes gc-review-in-next {
+  0% {
+    opacity: 0;
+    transform: translateX(28px) scale(0.985);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes gc-review-in-prev {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px) scale(0.985);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes gc-author-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-review-next {
+  animation: gc-review-in-next 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-review-prev {
+  animation: gc-review-in-prev 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-author-in {
+  animation: gc-author-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
